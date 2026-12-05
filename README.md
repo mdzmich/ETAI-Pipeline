@@ -142,7 +142,6 @@ WEEK 10 --
 **Deployment:** `python main.py` trained and saved `models/model.joblib`; `python predict.py data/compas_new_people.csv predictions.csv` completed successfully. The output has 20 rows (one per input), with columns `id`, positive-class `probability`, and binary `prediction` at the 0.5 threshold. Six rows were predicted positive; probabilities ranged from 0.189 to 0.866.
 
 
-
 WEEK 11 --
 
 **Outliers challenge:** Before running the comparison, I guessed that the anomaly score would not clearly improve COMPAS reoffending prediction. The unusual rows seemed more likely to be a heterogeneous tail than a clean reoffending subgroup.
@@ -160,6 +159,18 @@ I ran the same untuned XGBoost pipeline with `feature_selection` enabled and onl
 Against `none`, Isolation Forest had a mean difference of -0.0032 (p=0.281) and LOF -0.0012 (p=0.541) using the corrected paired comparison on the same five folds. Neither detector improved this run; both estimates are close to the baseline and the tests are not significant. The Isolation Forest anomaly column was retained by feature selection, but it was not enough to change the XGBoost ranking meaningfully. LOF was also retained.
 
 `python predict.py data/compas_new_people.csv predictions.csv` still returns 20 rows. The implementation remains available in `config.yaml` and defaults to `method: "none"`; set it to `isolation_forest` or `lof` to compare methods.
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
